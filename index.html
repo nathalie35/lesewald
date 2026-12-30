@@ -509,9 +509,14 @@ var _this = this;
         }
         if (m === 2)
             return mix_1(L.p).map(function (w) { return ({ w: w, o: mix_1([w, mix_1(L.p.filter(function (x) { return x !== w; }))[0], mix_1(ALLE_1.filter(function (x) { return !L.p.includes(x) && x !== NICHT_1[w]; }))[0]]) }); });
+        /* Schreiben: zwei Buchstaben, drei Wörter nachspuren, dann dieselben drei allein schreiben */
         if (m === 4) {
-            var z = function (n) { return mix_1(L.w.filter(function (w) { return n(rein_1(w)); }))[0]; }, f_1 = mix_1(L.p.slice().sort(function (a, b) { return a.length - b.length; }).slice(0, 3))[0];
-            return [{ k: 'buch', w: L.b }, { k: 'buch', w: L.b.toLowerCase() }, { k: 'nach', w: rein_1(z(function (w) { return w.length === 2 && w[0] === L.b; })) }, { k: 'nach', w: rein_1(z(function (w) { return w.length > 2 && w.length < 6 && w !== f_1; })) }, { k: 'frei', w: f_1 }];
+            var d = mix_1(L.p.slice().sort(function (a, b) { return a.length - b.length; }).slice(0, 4)).slice(0, 3);
+            var e = void 0;
+            do
+                e = mix_1(d);
+            while (e[0] === d[2] || e.join() === d.join());
+            return __spreadArray(__spreadArray([{ k: 'buch', w: L.b }, { k: 'buch', w: L.b.toLowerCase() }], __read(d.map(function (w) { return ({ k: 'nach', w: w }); })), false), __read(e.map(function (w) { return ({ k: 'frei', w: w }); })), false);
         }
         return mix_1(L.p).slice(0, 5).sort(function (a, b) { return a.length - b.length; }).map(function (w) { var t; do
             t = mix_1(w.split(''));
@@ -650,9 +655,9 @@ var _this = this;
     };
     var stiftZeit_1 = 0;
     function schreiben(q, H, istFertig, setFertig) {
-        var nach = q.k !== 'frei', txt = q.k === 'buch' ? "Spure das ".concat(q.w === q.w.toUpperCase() ? 'große' : 'kleine', " <span class=\"g\">").concat(q.w, "</span> nach!") : nach ? 'Spure nach!' : 'Schreib das Wort!';
-        H("<div class=\"oben\">".concat(nach ? '' : "<div class=\"bild\">".concat(pic_1(q.w), "</div>"), "<h2 id=\"sag\">").concat(txt, "</h2></div><div class=\"blatt\" id=\"blatt\"><canvas id=\"cu\"></canvas><canvas id=\"cv\"></canvas></div><div class=\"reihe\"><button class=\"big w\" id=\"weg\">Wegwischen</button>").concat(q.k === 'buch' ? '<button class="big w" id="vor">Vormachen</button>' : '', "<button class=\"big\" id=\"fe2\">").concat(IC_1.ok, "Fertig</button></div>"));
-        var bl = $_1('#blatt'), B = bl.clientWidth, Ho = Math.round(Math.max(170, Math.min(420, window.innerHeight - (nach ? 300 : 345)))), dp = Math.min(2, window.devicePixelRatio || 1);
+        var nach = q.k !== 'frei', txt = q.k === 'buch' ? "Spure das ".concat(q.w === q.w.toUpperCase() ? 'große' : 'kleine', " <span class=\"g\">").concat(q.w, "</span> nach!") : nach ? "\u00DCbe das Wort: <span class=\"g\">".concat(q.w, "</span>") : 'Jetzt du allein! Schreib das Wort.';
+        H("<div class=\"oben\">".concat(q.k === 'buch' ? '' : "<div class=\"bild\">".concat(pic_1(q.w), "</div>"), "<h2 id=\"sag\">").concat(txt, "</h2></div><div class=\"blatt\" id=\"blatt\"><canvas id=\"cu\"></canvas><canvas id=\"cv\"></canvas></div><div class=\"reihe\"><button class=\"big w\" id=\"weg\">Wegwischen</button>").concat(q.k === 'buch' ? '<button class="big w" id="vor">Vormachen</button>' : '', "<button class=\"big\" id=\"fe2\">").concat(IC_1.ok, "Fertig</button></div>"));
+        var bl = $_1('#blatt'), B = bl.clientWidth, Ho = Math.round(Math.max(170, Math.min(420, window.innerHeight - (q.k === 'buch' ? 300 : 345)))), dp = Math.min(2, window.devicePixelRatio || 1);
         bl.style.height = Ho + 'px';
         var _a = __read(['#cu', '#cv'].map(function (i) { var c = $_1(i); c.width = B * dp; c.height = Ho * dp; var x = c.getContext('2d'); x.scale(dp, dp); x.lineCap = x.lineJoin = 'round'; return x; }), 2), u = _a[0], v = _a[1];
         var F = function (n) { return n + 'px Grund,Andika,sans-serif'; };
