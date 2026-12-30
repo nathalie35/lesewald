@@ -125,8 +125,14 @@ header .sp{flex:1}
 .loch{display:inline-block;min-width:1.15em;border-bottom:.06em dashed var(--ink);text-align:center;line-height:1.1}
 .loch.voll{min-width:0;border-bottom-color:transparent}
 .wahl2{display:flex;justify-content:center}
-.wahl2 button{background:var(--paper);border-radius:26px;box-shadow:0 7px 0 #cdbfa6;min-width:150px;height:104px;margin:0 12px;padding:0 20px;font:400 56px/1 Grund,Andika,sans-serif}
+.wahl2 button{background:var(--paper);border-radius:26px;box-shadow:0 7px 0 #cdbfa6;min-width:150px;height:94px;margin:0 12px;padding:0 20px;font:400 56px/1 Grund,Andika,sans-serif}
 .wahl2 .ja{background:#ffe27a;box-shadow:0 7px 0 #d59d00}
+.wahl2.wo button{font:700 26px/1.2 Andika,sans-serif;min-width:130px}
+.wahl2.wo i{display:block;font-style:normal;line-height:1;margin-bottom:8px;color:#0d57b0;font-size:30px;letter-spacing:4px}
+.big[disabled]{opacity:.6;box-shadow:none}
+.ster{display:flex;justify-content:center}
+.ster i{width:26px;height:26px;border-radius:50%;margin:0 5px;border:3px solid var(--ink);background:rgba(255,253,247,.6)}
+.ster i.ok{background:var(--sun)}.ster i.no{background:#f0801a}
 .grund{background:var(--paper);border-radius:18px;padding:8px 20px;font-size:2.3vw;font-size:clamp(18px,2.3vw,24px);text-align:center;min-height:52px}
 .x b,.x button{font-size:3.9vw;font-size:clamp(20px,3.9vw,38px)!important;padding-left:0!important;padding-right:0!important}
 @media(max-width:640px){.erkl{display:block}.erkl>.bild{width:44%;margin:0 auto 14px}.tafl{padding:8px 16px 16px}.wahl2 button{min-width:120px;height:84px}}
@@ -171,7 +177,7 @@ header .sp{flex:1}
 <div id="hinter"><div id="eltern" role="dialog" aria-modal="true" aria-labelledby="eh">
 <h2 id="eh">Für Eltern</h2>
 <p>Die fünf Beete sind Lesetraining 2, 3, 5, 6 und 7. Jedes hat fünf Pilze: laut lesen, hören, Bilder finden, Wörter bauen, schreiben. Schreiben geht mit dem Stift oder mit dem Finger. Nach jeder Runde wird ein Pilz angemalt.</p>
-<p>Dazu kommen zwei Extra-Beete: <b>ck</b> und <b>sch</b>, mit Erklärung und Lückenwörtern. Die Regel für ck: Nach einem kurzen Selbstlaut ck (Socke), sonst k, also nach langem Selbstlaut (Haken), nach au, ei, eu (Pauke) und nach l, n, r (Bank). Ausnahmen sind Fremdwörter wie Musik oder Paprika.</p>
+<p>Dazu kommen zwei Extra-Beete: <b>ck</b> und <b>sch</b>, mit Erklärung und Lückenwörtern. Bei der Regel muss Ihr Kind zuhören und auf jeder Seite zwei Aufgaben hintereinander richtig lösen, am Ende kommt ein Test (5 von 6). Erst dann gibt es den Pilz. Die Regel für ck: Nach einem kurzen Selbstlaut ck (Socke), sonst k, also nach langem Selbstlaut (Haken), nach au, ei, eu (Pauke) und nach l, n, r (Bank). Ausnahmen sind Fremdwörter wie Musik oder Paprika.</p>
 <p>Ob beim lauten Lesen alles stimmt, prüft die App nicht. Am besten hören Sie dabei zu.</p>
 <p>Die Stimme ist eine fertige Aufnahme und gehört fest zum Spiel. Kein Ton? Bitte Lautstärke und Stummschaltung am iPad prüfen.</p>
 <p><b>Sprechtempo</b></p>
@@ -473,7 +479,7 @@ var _this = this;
             w[_i] = arguments[_i];
         }
         return __awaiter(_this, void 0, void 0, function () {
-            var a, b, _a, t;
+            var a, b, _a, t_1, t, t0;
             return __generator(this, function (_b) {
                 switch (_b.label) {
                     case 0:
@@ -499,11 +505,15 @@ var _this = this;
                     case 6:
                         if (a !== auftrag_1)
                             return [2 /*return*/];
-                        if (!b.length || b.some(function (x) { return !x; }))
-                            return [2 /*return*/, ersatz_1(w.join(' '))];
+                        if (!b.length || b.some(function (x) { return !x; })) {
+                            t_1 = w.join(' ');
+                            ersatz_1(t_1);
+                            return [2 /*return*/, t_1.length * .075 / P_1.rate];
+                        }
                         t = ac_1.currentTime + .05;
+                        t0 = t;
                         w.forEach(function (x, i) { var _a = __read(marken_1[wo_1(x)][marke_1(x)], 2), o = _a[0], d = _a[1], q = ac_1.createBufferSource(); q.buffer = b[i]; q.connect(ac_1.destination); q.start(t, o, d); quellen_1.push(q); t += d + .25; });
-                        return [2 /*return*/];
+                        return [2 /*return*/, t - t0];
                 }
             });
         });
@@ -720,13 +730,8 @@ var _this = this;
                 b.className = 'wackel';
             } }; });
         }
-        if (S_1.m === 5) {
-            var pics = (q.p || [w]).map(pic_1).join('');
-            H("<div class=\"erkl\">".concat(q.m ? '' : "<div class=\"bild\"".concat(q.p ? ' style="width:15%"' : '', ">").concat(pics, "</div>"), "<div class=\"tafl\">").concat(q.m ? q.m.map(function (z) { return "<div class=\"merk\"><span class=\"g\">".concat(z[0], "</span><b>").concat(z[1], "</b><span class=\"g hl\">").concat(z[2], "</span></div>"); }).join('') : "<div class=\"wort\"".concat(q.p ? ' style="font-size:5vw"' : '', ">").concat(q.h, "</div>"), "<p>").concat(q.t, "</p></div></div><div class=\"reihe\"><button class=\"big w\" id=\"nochmal\">").concat(IC_1.ohr, "Anh\u00F6ren</button><button class=\"big\" id=\"ok\">").concat(IC_1.ok, "Weiter</button></div>"));
-            $_1('#nochmal').onclick = function () { return sag_1(q.s || sprich_1(q.t)); };
-            $_1('#ok').onclick = function () { if (fertig)
-                return; fertig = true; gut_1(); still_1(); weiter_1(250); };
-        }
+        if (S_1.m === 5)
+            regel(q, H);
         if (S_1.m === 6) {
             var L = LV_1[S_1.l], _a = __read(L.r[w], 5), a = _a[0], x_1 = _a[1], z = _a[2], art_1 = _a[3], bu_1 = _a[4], op = L.wahl || (x_1[0] === 'S' ? ['S', 'Sch'] : ['s', 'sch']);
             var warum_1 = WARUM_1[art_1](bu_1), tipp_1 = TIPP_1[art_1](bu_1);
@@ -738,11 +743,14 @@ var _this = this;
                 $_1('.loch').className = 'loch voll';
                 $_1('.loch').innerHTML = "<span class=\"hl\">".concat(x_1, "</span>");
                 $_1('#gr').textContent = warum_1;
-                $_1('#ok').style.visibility = 'visible';
                 gut_1();
-                sag_1.apply(void 0, __spreadArray([w], __read(da_1(warumS_1(art_1, bu_1))), false));
+                nachTon_1(sag_1.apply(void 0, __spreadArray([w], __read(da_1(warumS_1(art_1, bu_1))), false)), function () { $_1('#ok').style.visibility = 'visible'; }, 5);
             }
             else {
+                if (!q.nochmal && S_1.q.length < 16) {
+                    q.nochmal = 1;
+                    S_1.q.push({ w: w });
+                }
                 schlecht_1();
                 b.className = 'nein';
                 $_1('#gr').textContent = tipp_1;
@@ -759,7 +767,7 @@ var _this = this;
         if (oh)
             oh.onclick = function () { return sag_1(S_1.m === 5 ? q.s || sprich_1(q.t) : laut_1(w)); };
         zurueck_1({ v: 'lvl', l: S_1.l });
-        if (S_1.m === 1 || S_1.m === 3 || S_1.m > 4 || (S_1.m === 4 && q.k !== 'buch'))
+        if (S_1.m === 1 || S_1.m === 3 || S_1.m === 6 || (S_1.m === 4 && q.k !== 'buch'))
             setTimeout(function () { var _a, _b; return ((_a = S_1.q) === null || _a === void 0 ? void 0 : _a[S_1.i]) === q && S_1.m === 4 ? sag_1.apply(void 0, __spreadArray(__spreadArray([], __read(da_1(q.k === 'nach' ? 'Übe das Wort.' : 'Jetzt du allein! Schreib das Wort.')), false), [laut_1(w)], false)) : ((_b = S_1.q) === null || _b === void 0 ? void 0 : _b[S_1.i]) === q && sag_1(S_1.m === 5 ? q.s || sprich_1(q.t) : laut_1(w)); }, S_1.i ? 150 : S_1.m > 4 ? 450 : 900);
         function wahl(sel, r) { $$_1(sel).forEach(function (b) { return b.onclick = function () { if (fertig)
             return; if (b.dataset.o === r) {
@@ -773,6 +781,126 @@ var _this = this;
             schlecht_1();
             b.className = 'nein';
         } }; }); }
+    }
+    /* ---------- Regel mit Kontrolle ---------- */
+    /* f erst ausführen, wenn die Ansage zu Ende ist, spätestens nach max Sekunden */
+    var nachTon_1 = function (ansage, f, max) { var ich = S_1, q = S_1.q, k = S_1.i; var aus = 0; var los = function () { if (aus || S_1 !== ich || S_1.i !== k)
+        return; aus = 1; f(); }; ansage.then(function (d) { if (d != null)
+        setTimeout(los, d * 1000); }); setTimeout(los, max * 1000); };
+    /* Aufgaben zu einer Regelseite: immer gemischt, damit blindes Tippen nicht reicht */
+    function aufgaben(L, seite) {
+        var von = function () {
+            var a = [];
+            for (var _i = 0; _i < arguments.length; _i++) {
+                a[_i] = arguments[_i];
+            }
+            return mix_1(Object.keys(L.r).filter(function (w) { return a.indexOf(L.r[w][3]) >= 0; }));
+        }, lue = function (w) { return ({ k: 'lue', w: w }); }, kl = function (w) { return ({ k: 'kl', w: w }); };
+        if (L.wahl) {
+            var A = von('kurz'), B = von('lang'), C = von('kons');
+            if (seite === 0)
+                return mix_1([kl(A[0]), kl(B[0])]);
+            if (seite === 1)
+                return mix_1([lue(A[0]), lue(B[0])]);
+            if (seite === 2)
+                return mix_1([lue(A[0]), lue(C[0])]);
+            if (seite === 3)
+                return mix_1([{ k: 'lue', w: 'Krake', z: ['', 'K', 'rake'], op: ['K', 'Ck'], warum: 'Am Anfang vom Wort steht nie ck.', ton: sprich_1(L.seiten[3].t), tipp: 'Kann ein Wort mit ck anfangen?' }, lue(A[0])]);
+            return mix_1([A[0], A[1], A[2], B[0], C[0], C[1]].map(lue));
+        }
+        var D = von('sch'), V = von('vor'), E = von('s'), vorn = D.filter(function (w) { return L.r[w][1] === 'Sch'; });
+        if (seite === 0)
+            return mix_1([lue(D[0]), lue(E[0])]);
+        if (seite === 1) {
+            var o_1 = function (w) { return L.r[w][1] === 'Sch' ? 0 : L.r[w][2] ? 1 : 2; }, a = mix_1([0, 1, 2]).slice(0, 2);
+            return a.map(function (n) { return ({ k: 'ort', w: D.filter(function (w) { return o_1(w) === n; })[0], r: n }); });
+        }
+        if (seite === 2)
+            return mix_1([lue(V.filter(function (w) { return L.r[w][4] === 't'; })[0]), lue(vorn[0])]);
+        if (seite === 3)
+            return mix_1([lue('Spinne'), lue(vorn[0])]);
+        return mix_1([vorn[0], vorn[1], D.filter(function (w) { return L.r[w][1] === 'sch'; })[0], V[0], V[1], E[0]].map(lue));
+    }
+    function regel(q, H) {
+        var L = LV_1[S_1.l], seite = S_1.i, test = seite === L.seiten.length - 1, ich = S_1;
+        var phase = 0;
+        var lebt = function (n) { return S_1 === ich && phase === n; };
+        var bau = function (h) { phase++; clearTimeout(timer_1); H(h); zurueck_1({ v: 'lvl', l: S_1.l }); return phase; };
+        /* 1. Erklärung: „Jetzt du!“ geht erst nach dem Zuhören auf */
+        var erklaere = function (hinweis) {
+            var pics = (q.p || [q.w]).map(pic_1).join('');
+            var n = bau("".concat(hinweis ? "<div class=\"grund\">".concat(hinweis, "</div>") : '', "<div class=\"erkl\">").concat(q.m ? '' : "<div class=\"bild\"".concat(q.p ? ' style="width:15%"' : '', ">").concat(pics, "</div>"), "<div class=\"tafl\">").concat(q.m ? q.m.map(function (z) { return "<div class=\"merk\"><span class=\"g\">".concat(z[0], "</span><b>").concat(z[1], "</b><span class=\"g hl\">").concat(z[2], "</span></div>"); }).join('') : "<div class=\"wort\"".concat(q.p ? ' style="font-size:5vw"' : '', ">").concat(q.h, "</div>"), "<p>").concat(q.t, "</p></div></div><div class=\"reihe\"><button class=\"big w\" id=\"nochmal\">").concat(IC_1.ohr, "Anh\u00F6ren</button><button class=\"big\" id=\"ok\" disabled>Erst zuh\u00F6ren</button></div>"));
+            var hoer = function () { return nachTon_1(sag_1(q.s || sprich_1(q.t)), function () { if (!lebt(n))
+                return; var k = $_1('#ok'); k.disabled = false; k.innerHTML = IC_1.ok + (test ? 'Zum Test' : 'Jetzt du!'); }, 16); };
+            $_1('#nochmal').onclick = hoer;
+            $_1('#ok').onclick = function () { still_1(); gut_1(); frage(aufgaben(L, seite), 0, [], 0); };
+            setTimeout(function () { if (lebt(n))
+                hoer(); }, 450);
+        };
+        /* 2. Kontrolle: zwei hintereinander richtig, im Test fünf von sechs */
+        var frage = function (A, nr, erg, pannen) {
+            var a = A[nr], w = a.w, R = L.r[w], _a = __read(a.z || R, 3), vor = _a[0], x = _a[1], nach = _a[2], art = R[3], bu = R[4];
+            var fertig = false, erst = true;
+            var op = a.k === 'kl' ? [['kurz', '<i>●</i>kurz'], ['lang', '<i>▬▬</i>lang']] : a.k === 'ort' ? [['0', '<i>●○○</i>vorne'], ['1', '<i>○●○</i>Mitte'], ['2', '<i>○○●</i>Ende']] : (a.op || L.wahl || (x[0] === 'S' ? ['S', 'Sch'] : ['s', 'sch'])).map(function (o) { return [o, o]; });
+            var richtig = a.k === 'kl' ? art : a.k === 'ort' ? '' + a.r : x;
+            var ganz = a.k === 'kl' ? "".concat(vor.slice(0, -1), "<span class=\"").concat(art === 'kurz' ? 'kz' : 'lg', "\">").concat(bu, "</span>").concat(x).concat(nach) : "".concat(vor, "<span class=\"hl\">").concat(x, "</span>").concat(nach);
+            var wort = a.k === 'kl' ? "<span style=\"color:#0d57b0\">".concat(bu, "</span>") : a.k === 'ort' ? '?' : "".concat(vor, "<span class=\"loch\">&nbsp;</span>").concat(nach);
+            var text = a.k === 'kl' ? "Ist das ".concat(bu, " kurz oder lang?") : a.k === 'ort' ? 'Wo hörst du sch?' : 'Was fehlt?';
+            var tipp = a.tipp || (a.k === 'ort' ? 'Sprich das Wort ganz langsam.' : TIPP_1[art](bu));
+            var warum = a.warum || (a.k === 'kl' ? "Das ".concat(bu, " ist ").concat(art, ".") : a.k === 'ort' ? "sch steht ".concat(['vorne', 'in der Mitte', 'am Ende'][a.r], ".") : WARUM_1[art](bu));
+            var ton = a.ton ? [a.ton] : a.k === 'ort' ? [] : da_1(warumS_1(art, bu));
+            var n = bau("<div class=\"ster\" role=\"img\" aria-label=\"".concat(erg.filter(function (e) { return e; }).length, " richtig\">").concat(A.map(function (_, i) { return "<i class=\"".concat(i < erg.length ? (erg[i] ? 'ok' : 'no') : '', "\"></i>"); }).join(''), "</div><div class=\"erkl\"><div class=\"bild\">").concat(pic_1(w), "</div><div class=\"tafl\"><div class=\"wort\" id=\"wo\">").concat(wort, "</div></div></div><div class=\"grund\" id=\"gr\">").concat(text, "</div><div class=\"wahl2").concat(a.k === 'lue' ? '' : ' wo', "\">").concat(op.map(function (o) { return "<button data-o=\"".concat(o[0], "\">").concat(o[1], "</button>"); }).join(''), "</div><button class=\"big\" id=\"ok\" style=\"visibility:hidden\">").concat(IC_1.ok, "Weiter</button>"));
+            var sp = $_1('header').lastElementChild;
+            sp.outerHTML = ohrKnopf_1;
+            var ansage = function () { return sag_1.apply(void 0, __spreadArray([w], __read((a.k === 'kl' ? da_1(sprich_1(TIPP_1[art](bu))) : [])), false)); };
+            $_1('#ohr').onclick = ansage;
+            setTimeout(function () { if (lebt(n) && !fertig && erst)
+                ansage(); }, 350);
+            $$_1('.wahl2 button').forEach(function (b) { return b.onclick = function () {
+                if (fertig)
+                    return;
+                if (b.getAttribute('data-o') === richtig) {
+                    fertig = true;
+                    b.className = 'ja';
+                    $_1('#wo').innerHTML = ganz;
+                    $_1('#gr').textContent = warum;
+                    gut_1();
+                    nachTon_1(sag_1.apply(void 0, __spreadArray([w], __read(ton), false)), function () { if (lebt(n))
+                        $_1('#ok').style.visibility = 'visible'; }, 8);
+                }
+                else {
+                    erst = false;
+                    schlecht_1();
+                    b.className = 'nein';
+                    $_1('#gr').textContent = tipp;
+                    setTimeout(function () { if (lebt(n) && !fertig)
+                        sag_1.apply(void 0, __spreadArray(__spreadArray([], __read((a.tipp || a.k === 'ort' ? [] : da_1(sprich_1(tipp)))), false), [w], false)); }, 350);
+                }
+            }; });
+            $_1('#ok').onclick = function () {
+                if (!fertig || !lebt(n))
+                    return;
+                still_1();
+                var E = erg.concat(erst);
+                if (test) {
+                    if (E.length < A.length)
+                        return frage(A, nr + 1, E, 0);
+                    var g = E.filter(function (e) { return e; }).length;
+                    if (g >= 5)
+                        return weiter_1(50);
+                    return erklaere("".concat(g, " von ").concat(A.length, " richtig. H\u00F6r dir die Regel noch einmal an!"));
+                }
+                if (erst) {
+                    if (E.length === A.length)
+                        return weiter_1(50);
+                    return frage(A, nr + 1, E, pannen);
+                }
+                if (pannen >= 1)
+                    return erklaere('Hör noch einmal genau zu!');
+                frage(aufgaben(L, seite), 0, [], pannen + 1);
+            };
+        };
+        erklaere();
     }
     /* ---------- Schreiben ---------- */
     /* Strichfolge als Mittellinien, in Schriftgroessen: x nach rechts, y nach oben, 0 = Grundlinie */
