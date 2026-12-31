@@ -157,6 +157,29 @@ header .sp{flex:1}
 .bilder.vier{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:14px;gap:14px;max-width:370px;margin-left:auto;margin-right:auto}
 .bilder.vier button{padding:5%}.bilder.vier svg{max-height:17vh}
 @media(max-width:820px){.bilder.vier{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;grid-gap:10px;gap:10px}.seite>svg{height:34vh}}
+/* Lies und tu es, Quatsch */
+.satz{background:var(--paper);border-radius:24px;box-shadow:0 8px 0 #cdbfa6;padding:4px 26px 8px;max-width:100%;text-align:center}
+.satz p{font:3.6vw/1.6 Grund,Andika,sans-serif;font:clamp(24px,3.7vw,42px)/1.6 Grund,Andika,sans-serif}
+.satz p button{border-radius:12px;padding:0 6px;margin:0 2px;border-bottom:4px dashed #0d57b0;line-height:1.35}
+.satz p .treffer{background:#ffe27a;border-bottom-color:#d59d00}.satz p .nein{animation:nein .45s}
+.buehne{position:relative;width:100%;border-radius:26px;overflow:hidden;background:#bfe8f2;touch-action:none}
+.buehne>.boden{position:absolute;left:0;right:0;bottom:0;height:34%;background:#5dbb5a}
+.buehne>div,.buehne>button{position:absolute}
+.buehne svg{width:100%;height:100%;pointer-events:none}
+.ding{z-index:3;border-radius:22px}.ding.wahl{background:rgba(255,226,122,.85)}.ding.zieht{z-index:9}
+.zone{border:4px dashed rgba(43,34,51,.45);border-radius:50%;background:rgba(255,253,247,.35);z-index:2}
+.zone.voll{border-color:transparent;background:none}
+.gib .zone{background:none}
+.malreihe{display:flex;justify-content:center;width:100%}
+.malreihe button{background:var(--paper);border-radius:26px;box-shadow:0 7px 0 #cdbfa6;margin:0 1%;padding:1.4%;flex:1;max-width:210px}
+.malreihe svg{width:100%;height:auto;max-height:26vh}
+.toepfe{display:flex;justify-content:center}
+.toepfe button{width:62px;height:62px;border-radius:50%;border:4px solid var(--ink);margin:0 9px}
+.toepfe button[aria-pressed=true]{box-shadow:0 0 0 5px var(--paper),0 0 0 10px var(--pink)}
+.lustig{display:flex;justify-content:center;align-items:center}
+.lustig:empty{display:none}
+.lustig svg{width:24vh;height:24vh;max-width:36vw;max-height:36vw;margin:0 6px}
+.lustig>div{background:var(--paper);border-radius:28px;padding:4px 18px;display:flex}
 /* ohne CSS-Grid (vor iOS 10.3) */
 @supports not (display:grid){
 .wiese,.pilze,.bilder,.farben{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end}
@@ -180,6 +203,7 @@ header .sp{flex:1}
 <div id="hinter"><div id="eltern" role="dialog" aria-modal="true" aria-labelledby="eh">
 <h2 id="eh">Für Eltern</h2>
 <p>Die fünf Beete sind Lesetraining 2, 3, 5, 6 und 7. Jedes hat fünf Pilze: laut lesen, hören, Bilder finden, Wörter bauen, schreiben. Schreiben geht mit dem Stift oder mit dem Finger. Nach jeder Runde wird ein Pilz angemalt.</p>
+<p>Bei „Lies und tu es“ muss Ihr Kind einen Satz lesen und genau das tun: malen, an einen Ort setzen oder etwas verschenken. Bei „Quatsch“ entscheidet es, ob ein Satz stimmt, und tippt sonst das Wort an, das nicht passt.</p>
 <p>Im Beet Geschichten kommt jedes Mal eine andere Geschichte, auch dieselbe Geschichte geht immer wieder etwas anders aus.</p>
 <p>Raten lohnt sich nicht: Nach einer falschen Antwort geht es bei Geschichten, Hören und Bildern eine Aufgabe zurück. Beim dritten Fehler beginnt die Geschichte neu gemischt.</p>
 <p>Dazu kommen vier Extra-Beete: <b>ck</b>, <b>sch</b>, <b>ä ö ü</b> und <b>ei / ie</b>, mit Erklärung und Lückenwörtern. Bei der Regel muss Ihr Kind zuhören und auf jeder Seite zwei Aufgaben hintereinander richtig lösen, am Ende kommt ein Test (5 von 6). Erst dann gibt es den Pilz. Die Regel für ck: Nach einem kurzen Selbstlaut ck (Socke), sonst k, also nach langem Selbstlaut (Haken), nach au, ei, eu (Pauke) und nach l, n, r (Bank). Ausnahmen sind Fremdwörter wie Musik oder Paprika. Bei ie gibt es Ausnahmen mit einfachem i, zum Beispiel mir, dir, wir, Igel und Tiger.</p>
@@ -722,7 +746,7 @@ var _this = this;
             }
         }
         var w = Math.min(B / sp - 13, (H / Math.ceil(n / sp) - 9) * V, 360);
-        if (w < 135) {
+        if (w < 100) {
             sp = 2;
             w = B / 2 - 13;
         }
@@ -841,15 +865,21 @@ var _this = this;
         if (mitte === void 0) { mitte = ''; }
         return "<header><button class=\"rund\" id=\"zurueck\" aria-label=\"Zur\u00FCck\">".concat(IC_1.zur, "</button>").concat(titel ? "<h1>".concat(titel, "</h1><div class=\"sp\"></div>") : mitte, "</header>");
     };
-    var key_1 = function (l, m) { return l === 'g' ? (m ? 'g-' + m : 'g') : LV_1[l].n + '-' + m; };
-    var zeig_1 = function () { ({ home: home, lvl: lvl, game: game, buch: buch, malen: malen })[S_1.v](); window.scrollTo(0, 0); };
+    var key_1 = function (l, m) { return typeof l === 'string' ? (m ? l + '-' + m : l) : LV_1[l].n + '-' + m; };
+    var zeig_1 = function () { ({ home: home, lvl: lvl, game: game, buch: buch, malen: malen, tun: tun, quatsch: quatsch })[S_1.v](); window.scrollTo(0, 0); };
     var zurueck_1 = function (n) { return $_1('#zurueck').onclick = function () { still_1(); geh_1(n); }; };
     function home() {
         var beet = function (l, i) { return "<button class=\"beet\" data-l=\"".concat(i, "\" aria-label=\"").concat(l.t || 'Lesetraining ' + l.n + ', Buchstabe ' + l.b, "\"><svg viewBox=\"0 0 340 236\"><g ").concat(pg_1, "><path d=\"M160 60h20v110h-20Z\" fill=\"#8a5a34\"/><path d=\"M104 10l128-4 8 78-132 6Z\" fill=\"#e2b274\"/><path d=\"M114 24l22-1M206 74l22-1\" stroke=\"#b07d45\" fill=\"none\"/></g><text x=\"172\" y=\"").concat(l.b.length > 3 ? 65 : l.b.length > 2 ? 68 : 74, "\" text-anchor=\"middle\" font-family=\"Grund,Andika\" font-size=\"").concat(l.b.length > 3 ? 42 : l.b.length > 2 ? 46 : 62, "\" fill=\"").concat(l.c, "\">").concat(l.b, "</text><path d=\"M4 226C20 150 100 120 170 120s150 30 166 106c-60 14-270 14-332 0Z\" fill=\"#6cc26a\"/><path d=\"M4 226c60-24 270-24 332 0-60 14-270 14-332 0Z\" fill=\"#3f9457\"/>").concat([[10, 132], [75, 114], [140, 106], [205, 114], [270, 132]].map(function (_a, m) {
             var _b = __read(_a, 2), x = _b[0], y = _b[1];
             return "<g transform=\"translate(".concat(x, " ").concat(y, ") scale(.6)\">").concat(pilz_1(P_1.m[key_1(i, l.mod[m])]), "</g>");
         }).join(''), "<text x=\"170\" y=\"221\" text-anchor=\"middle\" font-family=\"Andika\" font-weight=\"700\" font-size=\"19\" fill=\"#fff\">").concat(l.t || 'Lesetraining ' + l.n, "</text></svg></button>"); };
-        app_1.innerHTML = "<header><h1>Lesewald</h1><div class=\"sp\"></div><label class=\"name\">Mein Name: <input id=\"name\" maxlength=\"14\" autocomplete=\"off\" autocapitalize=\"words\" spellcheck=\"false\" placeholder=\"hier tippen\"></label><button class=\"soft\" id=\"fe\">F\u00FCr Eltern</button></header><div class=\"beete\">".concat(LV_1.map(beet).join(''), "<button class=\"beet\" data-l=\"g\" aria-label=\"Geschichten\"><svg viewBox=\"0 0 340 236\"><g ").concat(pg_1, "><path d=\"M160 90h20v80h-20Z\" fill=\"#8a5a34\"/><path d=\"M92 6l78 10v92L92 94Z\" fill=\"#fffdf7\"/><path d=\"M248 6L170 16v92l78-14Z\" fill=\"#fff3d6\"/><path d=\"M182 34l54-7M182 50l54-7M182 66l34-5\" stroke=\"#b7a98c\" fill=\"none\"/></g>").concat(at_1('Ameise', 100, 22, 62), "<path d=\"M4 226C20 150 100 120 170 120s150 30 166 106c-60 14-270 14-332 0Z\" fill=\"#6cc26a\"/><path d=\"M4 226c60-24 270-24 332 0-60 14-270 14-332 0Z\" fill=\"#3f9457\"/>").concat([[10, 132], [75, 114], [140, 106], [205, 114], [270, 132]].map(function (_a, m) {
+        app_1.innerHTML = "<header><h1>Lesewald</h1><div class=\"sp\"></div><label class=\"name\">Mein Name: <input id=\"name\" maxlength=\"14\" autocomplete=\"off\" autocapitalize=\"words\" spellcheck=\"false\" placeholder=\"hier tippen\"></label><button class=\"soft\" id=\"fe\">F\u00FCr Eltern</button></header><div class=\"beete\">".concat(LV_1.map(beet).join(''), "<button class=\"beet\" data-l=\"tu\" aria-label=\"Lies und tu es\"><svg viewBox=\"0 0 340 236\"><g ").concat(pg_1, "><path d=\"M160 60h20v110h-20Z\" fill=\"#8a5a34\"/><path d=\"M96 6h148v88H96Z\" fill=\"#fffdf7\"/></g>").concat(at_1('Baum', 98, 10, 80)).concat(at_1('Hase', 164, 38, 50), "<path d=\"M214 26l14 0\" stroke=\"none\"/><g ").concat(pg_1, "><circle cx=\"222\" cy=\"28\" r=\"9\" fill=\"#d3202c\"/><circle cx=\"222\" cy=\"52\" r=\"9\" fill=\"#ffd23c\"/><circle cx=\"222\" cy=\"76\" r=\"9\" fill=\"#2f8fdb\"/></g><path d=\"M4 226C20 150 100 120 170 120s150 30 166 106c-60 14-270 14-332 0Z\" fill=\"#6cc26a\"/><path d=\"M4 226c60-24 270-24 332 0-60 14-270 14-332 0Z\" fill=\"#3f9457\"/>").concat([[10, 132], [75, 114], [140, 106], [205, 114], [270, 132]].map(function (_a, m) {
+            var _b = __read(_a, 2), x = _b[0], y = _b[1];
+            return "<g transform=\"translate(".concat(x, " ").concat(y, ") scale(.6)\">").concat(pilz_1(P_1.m[key_1('tu', m)]), "</g>");
+        }).join(''), "<text x=\"170\" y=\"221\" text-anchor=\"middle\" font-family=\"Andika\" font-weight=\"700\" font-size=\"19\" fill=\"#fff\">Lies und tu es</text></svg></button><button class=\"beet\" data-l=\"qu\" aria-label=\"Quatsch\"><svg viewBox=\"0 0 340 236\"><g ").concat(pg_1, "><path d=\"M160 60h20v110h-20Z\" fill=\"#8a5a34\"/><path d=\"M96 6h148v88H96Z\" fill=\"#fffdf7\"/></g>").concat(at_1('Fahrrad', 122, 20, 82)).concat(at_1('Fisch', 134, 4, 54), "<text x=\"226\" y=\"76\" text-anchor=\"middle\" font-family=\"Grund,Andika\" font-size=\"60\" fill=\"#a3128f\">?</text><path d=\"M4 226C20 150 100 120 170 120s150 30 166 106c-60 14-270 14-332 0Z\" fill=\"#6cc26a\"/><path d=\"M4 226c60-24 270-24 332 0-60 14-270 14-332 0Z\" fill=\"#3f9457\"/>").concat([[10, 132], [75, 114], [140, 106], [205, 114], [270, 132]].map(function (_a, m) {
+            var _b = __read(_a, 2), x = _b[0], y = _b[1];
+            return "<g transform=\"translate(".concat(x, " ").concat(y, ") scale(.6)\">").concat(pilz_1(P_1.m[key_1('qu', m)]), "</g>");
+        }).join(''), "<text x=\"170\" y=\"221\" text-anchor=\"middle\" font-family=\"Andika\" font-weight=\"700\" font-size=\"19\" fill=\"#fff\">Quatsch</text></svg></button><button class=\"beet\" data-l=\"g\" aria-label=\"Geschichten\"><svg viewBox=\"0 0 340 236\"><g ").concat(pg_1, "><path d=\"M160 90h20v80h-20Z\" fill=\"#8a5a34\"/><path d=\"M92 6l78 10v92L92 94Z\" fill=\"#fffdf7\"/><path d=\"M248 6L170 16v92l78-14Z\" fill=\"#fff3d6\"/><path d=\"M182 34l54-7M182 50l54-7M182 66l34-5\" stroke=\"#b7a98c\" fill=\"none\"/></g>").concat(at_1('Ameise', 100, 22, 62), "<path d=\"M4 226C20 150 100 120 170 120s150 30 166 106c-60 14-270 14-332 0Z\" fill=\"#6cc26a\"/><path d=\"M4 226c60-24 270-24 332 0-60 14-270 14-332 0Z\" fill=\"#3f9457\"/>").concat([[10, 132], [75, 114], [140, 106], [205, 114], [270, 132]].map(function (_a, m) {
             var _b = __read(_a, 2), x = _b[0], y = _b[1];
             return "<g transform=\"translate(".concat(x, " ").concat(y, ") scale(.6)\">").concat(pilz_1(P_1.m[key_1('g', m)]), "</g>");
         }).join(''), "<text x=\"170\" y=\"221\" text-anchor=\"middle\" font-family=\"Andika\" font-weight=\"700\" font-size=\"19\" fill=\"#fff\">Geschichten</text></svg></button></div>");
@@ -858,7 +888,7 @@ var _this = this;
         n.value = P_1.name;
         n.oninput = function () { P_1.name = n.value.trim(); save_1(); };
         n.onkeydown = function (e) { return e.key === 'Enter' && n.blur(); };
-        $$_1('.beet').forEach(function (b) { return b.onclick = function () { ton_1(520); geh_1(b.dataset.l === 'g' ? neueGeschichte_1() : { v: 'lvl', l: +b.dataset.l }); }; });
+        $$_1('.beet').forEach(function (b) { return b.onclick = function () { ton_1(520); var l = b.dataset.l; geh_1(l === 'g' ? neueGeschichte_1() : l === 'tu' ? tunRunde_1() : l === 'qu' ? quatschRunde_1() : { v: 'lvl', l: +l }); }; });
         $_1('#fe').onclick = function () { tempo_1(); hinter_1.style.display = 'block'; };
     }
     function lvl() {
@@ -1413,7 +1443,7 @@ var _this = this;
     var breite_1 = window.innerWidth;
     window.addEventListener('resize', function () { if (Math.abs(window.innerWidth - breite_1) > 40) {
         breite_1 = window.innerWidth;
-        if ($_1('#blatt'))
+        if ($_1('#blatt') || $_1('#bu'))
             zeig_1();
     } });
     function buch() {
@@ -1460,13 +1490,243 @@ var _this = this;
             geh_1(__assign(__assign({}, S_1), { i: S_1.i + 1, k: 0 }));
         else {
             fanfare_1();
-            var m = [0, 1, 2, 3, 4].filter(function (m) { return !P_1.m[key_1('g', m)]; })[0];
-            if (m == null) {
-                m = (P_1.gz || 0) % 5;
-                P_1.gz = m + 1;
-            }
-            geh_1({ v: 'malen', l: 'g', m: m, neu: 1 });
+            belohne_1('g');
         } };
+    }
+    /* Nächsten freien Pilz im Beet anmalen, sind alle fünf bunt, reihum */
+    var belohne_1 = function (l) { var m = [0, 1, 2, 3, 4].filter(function (m) { return !P_1.m[key_1(l, m)]; })[0]; if (m == null) {
+        var z = 'z' + l;
+        m = (P_1[z] || 0) % 5;
+        P_1[z] = m + 1;
+    } geh_1({ v: 'malen', l: l, m: m, neu: 1 }); };
+    /* n Einträge ziehen, zuletzt gezeigte möglichst nicht */
+    var ziehe_1 = function (name, liste, n) { var alt = (P_1.w = P_1.w || {})[name] || [], frei = liste.map(function (_, i) { return i; }).filter(function (i) { return alt.indexOf(i) < 0; }), k = mix_1(frei).slice(0, n); while (k.length < n) {
+        var i = Math.random() * liste.length | 0;
+        if (k.indexOf(i) < 0)
+            k.push(i);
+    } P_1.w[name] = alt.concat(k).slice(-Math.floor(liste.length * .6)); save_1(); return k.map(function (i) { return liste[i]; }); };
+    /* Falsch: eins zurück, beim dritten Fehler eine neue Runde */
+    var daneben_2 = function (neu, sagWo) {
+        var ich = S_1, fehl = (S_1.fehl || 0) + 1, t = fehl > 2 ? 'Fast! Wir fangen noch einmal an.' : S_1.i ? 'Lies noch einmal genau! Wir gehen einen Schritt zurück.' : 'Lies noch einmal genau!';
+        schlecht_1();
+        sagWo(t);
+        var a = da_1(t);
+        if (a.length)
+            sag_1.apply(void 0, __spreadArray([], __read(a), false));
+        if (fehl > 2) {
+            clearTimeout(timer_1);
+            timer_1 = setTimeout(function () { if (S_1 === ich)
+                geh_1(neu()); }, 3200);
+        }
+        else
+            zurueckAuf_1(S_1.i - 1, 2800, { fehl: fehl });
+    };
+    var naechste_1 = function (l) { if (S_1.i + 1 < S_1.q.length)
+        geh_1(__assign(__assign({}, S_1), { i: S_1.i + 1 }));
+    else {
+        fanfare_1();
+        belohne_1(l);
+    } };
+    /* ---------- Lies und tu es ---------- */
+    var TOPF_1 = { rot: '#d3202c', blau: '#2f8fdb', gelb: '#ffd23c', grün: '#5dbb5a', braun: '#8a5a34' }, HELL_1 = { rot: '#ff9aa0', blau: '#a9d4f5', gelb: '#fff0b0', grün: '#b9e3b7', braun: '#cfae8c' };
+    var MALE_1 = [['den Hut', 'Hut', 'rot'], ['den Hut', 'Hut', 'blau'], ['den Ball', 'Ball', 'gelb'], ['den Ball', 'Ball', 'grün'], ['den Schuh', 'Schuh', 'braun'], ['den Schuh', 'Schuh', 'blau'], ['den Eimer', 'Eimer', 'grün'], ['den Eimer', 'Eimer', 'gelb'], ['den Fisch', 'Fisch', 'rot'], ['den Fisch', 'Fisch', 'blau'], ['die Hose', 'Hose', 'braun'], ['die Hose', 'Hose', 'grün'], ['die Jacke', 'Jacke', 'gelb'], ['die Jacke', 'Jacke', 'rot'], ['die Socke', 'Socke', 'blau'], ['die Socke', 'Socke', 'grün'], ['die Mütze', 'Mütze', 'braun'], ['die Mütze', 'Mütze', 'gelb'], ['das Kleid', 'Kleid', 'rot'], ['das Kleid', 'Kleid', 'braun']].map(function (_a) {
+        var _b = __read(_a, 3), a = _b[0], n = _b[1], f = _b[2];
+        return ({ k: 'mal', t: "Male ".concat(a, " ").concat(f, "."), n: n, f: f });
+    });
+    var SETZE_1 = [['Setze den Hasen', 'Hase', 'Tisch', 'auf den Tisch', 'unter den Tisch', 'neben den Tisch'], ['Setze die Schnecke', 'Schnecke', 'Stuhl', 'auf den Stuhl', 'unter den Stuhl', 'neben den Stuhl'], ['Setze den Käfer', 'Käfer', 'Baum', 'auf den Baum', 'unter den Baum', 'neben den Baum'], ['Lege den Ball', 'Ball', 'Bank', 'auf die Bank', 'unter die Bank', 'neben die Bank'], ['Lege den Schuh', 'Schuh', 'Eimer', 'in den Eimer', '', 'neben den Eimer']].reduce(function (l, _a) {
+        var _b = __read(_a), v = _b[0], n = _b[1], o = _b[2], w = _b.slice(3);
+        return l.concat(w.map(function (x, z) { return ({ k: 'setz', t: "".concat(v, " ").concat(x, "."), n: n, ort: o, z: z }); }).filter(function (_, z) { return w[z]; }));
+    }, []);
+    var GIB_1 = [['dem Bären', 'Bär', 'die Waffel', 'Waffel'], ['dem Hasen', 'Hase', 'die Gurke', 'Gurke'], ['der Ziege', 'Ziege', 'den Hut', 'Hut'], ['dem Löwen', 'Löwe', 'den Käse', 'Käse'], ['dem Schwein', 'Schwein', 'die Rose', 'Rose'], ['dem Dino', 'Dino', 'den Ball', 'Ball'], ['der Kröte', 'Kröte', 'den Löffel', 'Löffel'], ['dem Schaf', 'Schaf', 'die Mütze', 'Mütze']].map(function (_a) {
+        var _b = __read(_a, 4), a = _b[0], w = _b[1], b = _b[2], n = _b[3];
+        return ({ k: 'gib', t: "Gib ".concat(a, " ").concat(b, "."), n: n, w: w });
+    });
+    /* Orte: Bild [x, y, Größe] und Plätze [x, y, Größe] in einem Feld von 900 mal 400 */
+    var ORT_1 = { Tisch: [[390, 110, 270], [[525, 104, 112], [525, 304, 112], [768, 300, 112]]], Stuhl: [[380, 86, 290], [[532, 186, 112], [528, 328, 100], [768, 300, 112]]], Baum: [[368, 20, 360], [[548, 88, 112], [430, 318, 112], [800, 306, 112]]], Bank: [[380, 96, 280], [[520, 204, 112], [520, 340, 92], [776, 300, 112]]], Eimer: [[410, 116, 250], [[535, 176, 118], null, [776, 300, 112]]] };
+    /* Ein Bild ohne Farbe oder in einer einzigen Farbe zeigen */
+    var farbig_1 = function (n, f) { var erste = n === 'Fisch' ? '#ffb14a' : n === 'Ball' ? '#d3202c' : ''; return "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"".concat(n).concat(f ? ' ' + f : '', "\"><g ").concat(pg_1, ">").concat(PIC_1[n].replace(/(fill|stroke)="(#[0-9a-f]{3,6})"/gi, function (t, a, c) { if (c === '#2b2233' || c === '#fff' || c === '#fffdf7')
+        return t; if (a === 'stroke')
+        return "stroke=\"".concat(f ? '#fff' : '#cfc6dd', "\""); if (!erste)
+        erste = c; return "fill=\"".concat(f ? (c === erste ? TOPF_1[f] : HELL_1[f]) : c === erste ? '#fffdf7' : '#efe9f4', "\""); }), "</g></svg>"); };
+    var tunRunde_1 = function () {
+        var andere = function (a, n, x) { return mix_1(a.filter(function (y, i) { return y !== x && a.indexOf(y) === i; })).slice(0, n); };
+        return { v: 'tun', i: 0, fehl: 0, q: mix_1(__spreadArray(__spreadArray(__spreadArray([], __read(ziehe_1('mal', MALE_1, 3)), false), __read(ziehe_1('setz', SETZE_1, 2)), false), __read(ziehe_1('gib', GIB_1, 1)), false)).map(function (a) { return a.k === 'mal' ? __assign(__assign({}, a), { o: mix_1(__spreadArray([a.n], __read(andere(MALE_1.map(function (x) { return x.n; }), 3, a.n)), false)) }) : a.k === 'setz' ? __assign(__assign({}, a), { o: mix_1(__spreadArray([a.n], __read(andere(['Hase', 'Schnecke', 'Käfer', 'Ball', 'Schuh', 'Hut', 'Kröte'], 2, a.n)), false)) }) : __assign(__assign({}, a), { o: mix_1(__spreadArray([a.n], __read(andere(GIB_1.map(function (x) { return x.n; }), 2, a.n)), false)), wer: mix_1(__spreadArray([a.w], __read(andere(GIB_1.map(function (x) { return x.w; }), 2, a.w)), false)) }); }) };
+    };
+    function tun() {
+        var a = S_1.q[S_1.i], ich = S_1;
+        var fertig = false;
+        app_1.innerHTML = kopf_1('', punkte_1(S_1.i, S_1.q.length) + ohrKnopf_1) + "<div class=\"play\"><div class=\"satz\"><p id=\"sz\">".concat(a.t, "</p></div>").concat(a.k === 'mal' ? "<div class=\"malreihe\">".concat(a.o.map(function (n) { return "<button data-n=\"".concat(n, "\">").concat(farbig_1(n), "</button>"); }).join(''), "</div><div class=\"toepfe\">").concat(Object.keys(TOPF_1).map(function (f, i) { return "<button data-f=\"".concat(f, "\" aria-label=\"Topf ").concat(i + 1, "\" aria-pressed=\"false\" style=\"background:").concat(TOPF_1[f], "\"></button>"); }).join(''), "</div>") : '<div class="buehne' + (a.k === 'gib' ? ' gib' : '') + '" id="bu"><div class="boden"></div></div>', "<div class=\"reihe\"><button class=\"big\" id=\"ok\">").concat(IC_1.ok, "Fertig</button></div></div>");
+        zurueck_1({ v: 'home' });
+        $_1('#ohr').onclick = function () { return sag_1(a.t); };
+        var melde = function (t) { $_1('#sz').textContent = t; }, knopf = $_1('#ok');
+        var stimmt, leer;
+        if (a.k === 'mal') {
+            var topf_1 = '';
+            var F_1 = {};
+            $$_1('.toepfe button').forEach(function (b) { return b.onclick = function () { if (fertig)
+                return; topf_1 = b.getAttribute('data-f'); $$_1('.toepfe button').forEach(function (x) { return x.setAttribute('aria-pressed', x === b); }); ton_1(500); }; });
+            $$_1('.malreihe button').forEach(function (b) { return b.onclick = function () { if (fertig)
+                return; var n = b.getAttribute('data-n'); if (!topf_1) {
+                ton_1(260);
+                $$_1('.toepfe button').forEach(function (x) { x.className = ''; void x.offsetWidth; x.className = 'ja'; });
+                return;
+            } F_1[n] = F_1[n] === topf_1 ? '' : topf_1; b.innerHTML = farbig_1(n, F_1[n]); ton_1(600, 760); }; });
+            leer = function () { return !a.o.some(function (n) { return F_1[n]; }); };
+            stimmt = function () { return a.o.every(function (n) { return n === a.n ? F_1[n] === a.f : !F_1[n]; }); };
+        }
+        else {
+            var bu_2 = $_1('#bu'), B = bu_2.clientWidth, Ho = Math.max(170, Math.min(440, B * .8, window.innerHeight - (B < 600 ? 350 : 300))), k_1 = Math.min(B / 900, Ho / 400), dx_1 = (B - 900 * k_1) / 2, dy_1 = Ho - 400 * k_1;
+            bu_2.style.height = Ho + 'px';
+            var lege_1 = function (e, x, y, g) { e.style.left = dx_1 + x * k_1 + 'px'; e.style.top = dy_1 + y * k_1 + 'px'; e.style.width = e.style.height = g * k_1 + 'px'; };
+            var neu_1 = function (tag, kl, h, x, y, g) { var e = document.createElement(tag); e.className = kl; e.innerHTML = h; lege_1(e, x, y, g); bu_2.appendChild(e); return e; };
+            var Z_1;
+            if (a.k === 'setz') {
+                var _a = __read(ORT_1[a.ort], 2), _b = __read(_a[0], 3), x = _b[0], y = _b[1], g = _b[2], pl = _a[1];
+                neu_1('div', '', pic_1(a.ort), x, y, g);
+                Z_1 = pl.map(function (p, i) { return p && { id: i, x: p[0], y: p[1], g: p[2], e: neu_1('div', 'zone', '', p[0] - p[2] / 2, p[1] - p[2] / 2, p[2]) }; }).filter(function (z) { return z; });
+            }
+            else
+                Z_1 = a.wer.map(function (w, i) { var x = 400 + i * 200; neu_1('div', '', pic_1(w), x - 78, 120, 156); return { id: w, x: x + 36, y: 300, g: 104, e: neu_1('div', 'zone', '', x - 88, 110, 176) }; });
+            var D_1 = a.o.map(function (n, i) { var d = { n: n, hx: 90, hy: 72 + i * 128, z: null }; d.e = neu_1('button', 'ding', pic_1(n), 0, 0, 112); d.e.setAttribute('aria-label', n); return d; });
+            var wahl_1 = null, zug_1 = null;
+            var stelle_1 = function () { D_1.forEach(function (d) { var z = d.z, g = z ? z.g * (a.k === 'gib' ? 1 : .94) : 112; lege_1(d.e, (z ? z.x : d.hx) - g / 2, (z ? z.y : d.hy) - g / 2, g); d.e.className = 'ding' + (d === wahl_1 ? ' wahl' : ''); }); Z_1.forEach(function (z) { return z.e.className = 'zone' + (D_1.some(function (d) { return d.z === z; }) && a.k === 'setz' ? ' voll' : ''); }); };
+            var setze_1 = function (d, z) { D_1.forEach(function (o) { if (z && o.z === z)
+                o.z = null; }); d.z = z; wahl_1 = null; ton_1(z ? 600 : 330); stelle_1(); };
+            var ort_1 = function (e) { var r = bu_2.getBoundingClientRect(); return { x: (e.clientX - r.left - dx_1) / k_1, y: (e.clientY - r.top - dy_1) / k_1 }; };
+            var treffer_1 = function (o) { return Z_1.map(function (z) { var m = a.k === 'gib' ? { x: z.x - 36, y: 198, g: 190 } : z; return { z: z, d: Math.sqrt(Math.pow((o.x - m.x), 2) + Math.pow((o.y - m.y), 2)) / (m.g / 2 + 34) }; }).filter(function (t) { return t.d < 1; }).sort(function (p, q) { return p.d - q.d; }).map(function (t) { return t.z; })[0] || null; };
+            var an_1 = function (e) {
+                if (fertig)
+                    return;
+                var o = ort_1(e), d = D_1.map(function (d) { var g = d.z ? d.z.g : 112; return { d: d, w: Math.sqrt(Math.pow((o.x - (d.z ? d.z.x : d.hx)), 2) + Math.pow((o.y - (d.z ? d.z.y : d.hy)), 2)), g: g }; }).filter(function (t) { return t.w < t.g / 2 + 14; }).sort(function (p, q) { return p.w - q.w; }).map(function (t) { return t.d; })[0];
+                if (wahl_1 && !(d && d !== wahl_1 && !d.z)) {
+                    var z = treffer_1(o);
+                    if (z) {
+                        setze_1(wahl_1, z);
+                        return;
+                    }
+                    if (!d) {
+                        wahl_1 = null;
+                        stelle_1();
+                        return;
+                    }
+                }
+                if (d)
+                    zug_1 = { d: d, o: o, weit: 0 };
+            };
+            var mit_1 = function (e) { if (!zug_1)
+                return; var o = ort_1(e); zug_1.weit = Math.max(zug_1.weit, Math.sqrt(Math.pow((o.x - zug_1.o.x), 2) + Math.pow((o.y - zug_1.o.y), 2))); if (zug_1.weit > 12) {
+                var g = 112;
+                zug_1.d.e.className = 'ding zieht';
+                lege_1(zug_1.d.e, o.x - g / 2, o.y - g / 2, g);
+            } zug_1.l = o; };
+            var los_1 = function () { if (!zug_1)
+                return; var d = zug_1.d, l = zug_1.l, weit = zug_1.weit; zug_1 = null; if (weit > 12)
+                setze_1(d, treffer_1(l));
+            else {
+                wahl_1 = wahl_1 === d ? null : d;
+                ton_1(500);
+                stelle_1();
+            } };
+            var id_1 = null;
+            var opt = { passive: false };
+            bu_2.addEventListener('touchstart', function (e) { e.preventDefault(); if (id_1 !== null)
+                return; var t = e.changedTouches[0]; id_1 = t.identifier; an_1(t); }, opt);
+            bu_2.addEventListener('touchmove', function (e) { e.preventDefault(); var L = e.changedTouches; for (var i = 0; i < L.length; i++)
+                if (L[i].identifier === id_1)
+                    mit_1(L[i]); }, opt);
+            var ende = function (e) { e.preventDefault(); var L = e.changedTouches; for (var i = 0; i < L.length; i++)
+                if (L[i].identifier === id_1) {
+                    id_1 = null;
+                    los_1();
+                } };
+            bu_2.addEventListener('touchend', ende, opt);
+            bu_2.addEventListener('touchcancel', ende, opt);
+            bu_2.onmousedown = function (e) { e.preventDefault(); an_1(e); };
+            bu_2.onmousemove = function (e) { if (zug_1 && e.buttons === 0)
+                los_1();
+            else
+                mit_1(e); };
+            bu_2.onmouseup = los_1;
+            bu_2.onmouseleave = los_1;
+            stelle_1();
+            leer = function () { return !D_1.some(function (d) { return d.z; }); };
+            stimmt = function () { return D_1.every(function (d) { return d.n === a.n ? d.z && d.z.id === (a.k === 'gib' ? a.w : a.z) : !d.z; }); };
+        }
+        var ab = Date.now() + 600;
+        knopf.onclick = function () {
+            if (Date.now() < ab)
+                return;
+            if (fertig === 'weiter')
+                return naechste_1('tu');
+            if (fertig)
+                return;
+            if (leer()) {
+                ton_1(260);
+                return;
+            }
+            fertig = true;
+            if (stimmt()) {
+                gut_1();
+                $_1('.satz').className = 'satz ja';
+                knopf.style.visibility = 'hidden';
+                nachTon_1(sag_1(a.t), function () { if (S_1 !== ich)
+                    return; fertig = 'weiter'; knopf.innerHTML = IC_1.ok + 'Weiter'; knopf.style.visibility = 'visible'; }, 6);
+            }
+            else {
+                knopf.style.visibility = 'hidden';
+                daneben_2(tunRunde_1, melde);
+            }
+        };
+    }
+    /* ---------- Quatsch ---------- */
+    /* falsch: Satz, Wörter, die als „passt nicht“ gelten, Bilder */
+    var FALSCH_1 = [['Der Hase isst einen Schuh.', 'isst Schuh', 'Hase Schuh'], ['Die Schnecke ist sehr schnell.', 'schnell Schnecke', 'Schnecke Fahrrad'], ['Der Fisch wohnt im Baum.', 'Baum Fisch', 'Baum Fisch'], ['Im Winter ist es heiß.', 'heiß Winter', 'Winter Sonne'], ['Die Sonne scheint in der Nacht.', 'Nacht Sonne', 'Sonne Mond'], ['Der Ball hat vier Ecken.', 'Ecken Ball', 'Ball Würfel'], ['Ein Stein ist ganz weich.', 'weich Stein', 'Stein Wolle'], ['Das Schwein kann fliegen.', 'fliegen Schwein', 'Schwein Wolke'], ['Wir essen die Suppe mit der Säge.', 'Säge', 'Säge Löffel'], ['Das Eis ist sehr heiß.', 'heiß Eis', 'Eis Ofen'], ['Der Löwe hat ein Fahrrad im Ohr.', 'Fahrrad', 'Löwe Fahrrad'], ['Die Socke kommt auf die Nase.', 'Nase Socke', 'Socke König'], ['Das Schiff fährt auf dem Baum.', 'Baum Schiff', 'Schiff Baum'], ['Die Biene wohnt in der Hose.', 'Hose', 'Biene Hose'], ['Der Tisch kann laufen.', 'laufen Tisch', 'Tisch Schuh'], ['Der Bär trinkt einen Reifen.', 'Reifen trinkt', 'Bär Reifen'], ['Der Käse singt ein Lied.', 'singt Käse', 'Käse Flöte'], ['Der Ritter reitet auf der Schnecke.', 'Schnecke', 'Ritter Schnecke'], ['Der König schläft im Eimer.', 'Eimer', 'König Eimer'], ['Die Ziege liest einen Brief.', 'liest Ziege Brief', 'Ziege Brief']].map(function (_a) {
+        var _b = __read(_a, 3), t = _b[0], w = _b[1], b = _b[2];
+        return ({ t: t, w: w.split(' '), b: b.split(' ') });
+    });
+    var WAHR_1 = [['Der Hase hat lange Ohren.', 'Hase Ohr'], ['Die Schnecke ist langsam.', 'Schnecke'], ['Der Fisch lebt im Wasser.', 'Fisch Welle'], ['Im Winter ist es kalt.', 'Winter'], ['Die Sonne ist warm.', 'Sonne'], ['Der Ball ist rund.', 'Ball'], ['Ein Stein ist hart.', 'Stein'], ['Die Biene kann fliegen.', 'Biene'], ['Wir essen die Suppe mit dem Löffel.', 'Löffel'], ['Das Eis ist sehr kalt.', 'Eis'], ['Das Fahrrad hat zwei Reifen.', 'Fahrrad Reifen'], ['Die Mütze kommt auf den Kopf.', 'Mütze'], ['Das Schiff fährt auf dem Meer.', 'Schiff Welle'], ['Die Biene fliegt zur Rose.', 'Biene Rose'], ['Der Tisch hat vier Beine.', 'Tisch'], ['Der Bär hat ein Fell.', 'Bär'], ['Die Ziege frisst Gras.', 'Ziege Rasen'], ['Der Ritter hat einen Helm.', 'Ritter'], ['Der König hat eine Krone.', 'König'], ['Der Schlüssel ist für die Tür.', 'Schlüssel Tür']].map(function (_a) {
+        var _b = __read(_a, 2), t = _b[0], b = _b[1];
+        return ({ t: t, b: b.split(' ') });
+    });
+    var quatschRunde_1 = function () { return ({ v: 'quatsch', i: 0, fehl: 0, q: mix_1(__spreadArray(__spreadArray([], __read(ziehe_1('falsch', FALSCH_1, 4)), false), __read(ziehe_1('wahr', WAHR_1, 4)), false)) }); };
+    function quatsch() {
+        var a = S_1.q[S_1.i], ich = S_1;
+        var phase = 0;
+        var F1 = 'Stimmt das, oder ist das Quatsch?', F2 = 'Welches Wort passt nicht?';
+        app_1.innerHTML = kopf_1('', punkte_1(S_1.i, S_1.q.length) + ohrKnopf_1) + "<div class=\"play\"><div class=\"satz\"><p id=\"sz\">".concat(a.t, "</p></div><div class=\"lustig\" id=\"lu\"></div><div class=\"grund\" id=\"gr\">").concat(F1, "</div><div class=\"reihe\" id=\"kn\"><button class=\"big w\" data-j=\"1\">Stimmt</button><button class=\"big\" data-j=\"0\">Quatsch!</button></div></div>");
+        zurueck_1({ v: 'home' });
+        $_1('#ohr').onclick = function () { return sag_1(a.t); };
+        var ab = Date.now() + 900;
+        var falsch = function () { phase = 9; $_1('#kn').style.visibility = 'hidden'; daneben_2(quatschRunde_1, function (t) { $_1('#gr').textContent = t; }); };
+        var geloest = function () { phase = 9; gut_1(); $_1('#lu').innerHTML = "<div class=\"ja\">".concat(a.b.map(pic_1).join(''), "</div>"); var t = a.w ? 'Haha, so ein Quatsch!' : 'Genau, das stimmt!'; $_1('#gr').textContent = t; var k = $_1('#kn'); k.style.visibility = 'hidden'; k.innerHTML = "<button class=\"big\" id=\"ok\">".concat(IC_1.ok, "Weiter</button>"); $_1('#ok').onclick = function () { return naechste_1('qu'); }; nachTon_1(sag_1.apply(void 0, __spreadArray(__spreadArray([], __read(da_1(t)), false), [a.t], false)), function () { if (S_1 === ich)
+            k.style.visibility = 'visible'; }, 7); };
+        $$_1('#kn button').forEach(function (b) { return b.onclick = function () {
+            if (phase || Date.now() < ab)
+                return;
+            var ja = b.getAttribute('data-j') === '1';
+            if (ja === !!a.w)
+                return falsch();
+            if (ja)
+                return geloest();
+            phase = 1;
+            ton_1(660);
+            $_1('#gr').textContent = F2;
+            var x = da_1(F2);
+            if (x.length)
+                sag_1.apply(void 0, __spreadArray([], __read(x), false));
+            $_1('#kn').style.visibility = 'hidden';
+            var bis = Date.now() + 500;
+            $_1('#sz').innerHTML = a.t.split(' ').map(function (w) { return "<button>".concat(w, "</button>"); }).join(' ');
+            $$_1('#sz button').forEach(function (e) { return e.onclick = function () { if (phase !== 1 || Date.now() < bis)
+                return; if (a.w.indexOf(e.textContent.replace(/[.,!?]/g, '')) >= 0) {
+                e.className = 'treffer';
+                geloest();
+            }
+            else {
+                e.className = 'nein';
+                falsch();
+            } }; });
+        }; });
     }
     var FARBEN_1 = ['#d3202c', '#7a1230', '#b5179e', '#ff8fb0', '#f0801a', '#ffc93c', '#2f8fdb', '#5dbb5a', '#fffdf7'];
     function malen() {
@@ -1486,7 +1746,7 @@ var _this = this;
         $$_1('.farben button').forEach(function (b) { return b.onclick = function () { S_1.f = b.dataset.f; $$_1('.farben button').forEach(function (x) { return x.setAttribute('aria-pressed', x === b); }); ton_1(500); }; });
         var s = $_1('.malen>svg');
         s.onclick = function (e) { var _a; var r = s.getBoundingClientRect(), t = ((_a = e.target.closest('[data-t]')) === null || _a === void 0 ? void 0 : _a.getAttribute('data-t')) || ((e.clientY - r.top) / r.height < .52 ? 'c' : 's'); m[t] = S_1.f; save_1(); s.innerHTML = pilz_1(m); ton_1(600, 760); };
-        $_1('#fertig').onclick = function () { return geh_1(S_1.l === 'g' ? { v: 'home' } : { v: 'lvl', l: S_1.l }); };
+        $_1('#fertig').onclick = function () { return geh_1(typeof S_1.l === 'string' ? { v: 'home' } : { v: 'lvl', l: S_1.l }); };
     }
     /* ---------- Eltern ---------- */
     var hinter_1 = document.getElementById('hinter'), dlg_1 = document.getElementById('eltern'), tempo_1 = function () { return $$_1('[data-r]', dlg_1).forEach(function (b) { return b.setAttribute('aria-pressed', +b.dataset.r === P_1.rate); }); };
